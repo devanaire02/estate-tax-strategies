@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+__pycache__/
+tests/out/
+# working notes stay on this Mac
+CLAUDE.md
+*.local.txt

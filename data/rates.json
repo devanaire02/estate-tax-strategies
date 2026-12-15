@@ -1,0 +1,30 @@
+{
+ "months": {
+  "2026-10": {
+   "r7520": 5.6,
+   "mid120": 5.54,
+   "short": 4.25,
+   "mid": 4.61,
+   "long": 5.22,
+   "ruling": "Rev. Rul. 2026-19"
+  },
+  "2026-11": {
+   "r7520": 6.2,
+   "mid120": 6.11,
+   "short": 4.67,
+   "mid": 5.08,
+   "long": 5.52,
+   "ruling": "Rev. Rul. 2026-21"
+  },
+  "2026-12": {
+   "r7520": 6.0,
+   "mid120": 5.91,
+   "short": 4.6,
+   "mid": 4.92,
+   "long": 5.36,
+   "ruling": "Rev. Rul. 2026-24"
+  }
+ },
+ "about": "IRS section 7520 rate and applicable federal rates (annual compounding), percent, by month. Source: irs.gov.",
+ "lastChecked": "2026-12-14"
+}

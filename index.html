@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estate Tax Strategies | A.A.I. Research Intelligence</title>
+<meta name="description" content="Fifteen estate tax strategies, shown step by step: what crosses the line out of a taxable estate, and what counts against the exemption.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23003c1f'/%3E%3Cpath d='M16 4v24' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M5 18h7v8H5z' fill='%231a7a35'/%3E%3Cpath d='M20 9h7v17h-7z' fill='%23d4a83a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="p-tax" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="pt-a" width="9" height="9"/><rect class="pt-b" width="4.5" height="9"/></pattern>
+  <pattern id="p-skip" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="ps-a" width="9" height="9"/><rect class="ps-b" width="2" height="9"/></pattern>
+</defs></svg>
+
+<div class="top" id="top">
+  <div class="bar"><div class="wrap">
+    <div class="wordmark">A.A.I. <span>Research Intelligence</span></div>
+    <div class="eyebrow">Strategic Guide · Estate Tax Strategies</div>
+    <button class="figbtn" id="figbtn" aria-haspopup="dialog"></button>
+  </div></div>
+  <nav class="tabs" aria-label="Sections"><div class="wrap">
+    <a href="#your-estate">Your estate</a>
+    <a href="#walk-throughs">Walk-throughs</a>
+    <a href="#more">More strategies</a>
+    <a href="#side-by-side">Side by side</a>
+    <a href="#states">States</a>
+  </div></nav>
+</div>
+
+<main class="wrap">
+  <section class="panel" id="panel-your-estate">
+    <h1>Every strategy moves value <em>across one line.</em></h1>
+    <p class="lead">On one side is what you own, taxed when you die. On the other is what your family already has. Start with what the tax would be if nothing moves.</p>
+    <div class="bill">
+      <form class="sentence" id="sentence" aria-label="About the estate"></form>
+      <div class="bars" id="bars"></div>
+      <p class="src" id="bars-note"></p>
+    </div>
+    <div class="map-head"><h2>Seven ways <em>to cross it.</em></h2><p>Each one trades something: access, control, flexibility or a step-up in cost basis. Pick a strategy to see it step by step.</p></div>
+    <div class="map" id="map"></div>
+  </section>
+
+  <section class="panel" id="panel-walk-throughs">
+    <div class="walk">
+      <nav class="side" id="side" aria-label="Strategies"></nav>
+      <div class="walk-main">
+        <label class="pick"><span>Strategy</span><select id="pick"></select></label>
+        <header class="walk-head"><h2 id="w-title"></h2><p class="lead" id="w-line"></p></header>
+        <div class="book" id="book">
+          <div class="present-bar"><b id="p-title"></b><select id="p-pick" aria-label="Strategy"></select><button class="btn plain" data-act="present">Close</button></div>
+          <div class="rail" id="rail" role="group" aria-label="Steps"></div>
+          <div class="scene">
+            <div class="viz" id="viz"><svg id="stage" role="img" aria-labelledby="say-h"></svg></div>
+            <div class="caption">
+              <div class="say" id="say" aria-live="polite"><h3 id="say-h"></h3><p id="say-p"></p></div>
+              <div class="meter" id="meter"></div>
+            </div>
+          </div>
+          <div class="nav">
+            <button class="btn" data-act="back">Back</button>
+            <button class="btn go" data-act="next">Next</button>
+            <span class="grow"></span>
+            <button class="btn plain" data-act="full">Full view</button>
+            <button class="btn plain" data-act="present" id="present">Present</button>
+          </div>
+          <div class="board" id="board"></div>
+        </div>
+        <div class="under">
+          <section class="try" aria-label="Change the numbers"><h3>Change the numbers</h3><div id="inputs"></div></section>
+          <section class="ledger"><h3 id="l-title">Side by side</h3><div id="ledger"></div><p class="src" id="l-note"></p></section>
+        </div>
+        <div class="facts" id="facts"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-more">
+    <h1>Twelve more, <em>for narrower situations.</em></h1>
+    <p class="lead">These fit a particular asset, family or moment. Each is worth a conversation with your estate attorney and CPA.</p>
+    <div class="cards" id="more-cards"></div>
+    <div class="law-head"><h2>What changed <em>lately</em></h2><p>Recent rulings and rules that touch the strategies on this site.</p></div>
+    <div class="law" id="law"></div>
+  </section>
+
+  <section class="panel" id="panel-side-by-side">
+    <h1>What moved, <em>and what counted.</em></h1>
+    <p class="lead">The gold bar is what ends up outside the taxable estate. The green bar is how much exemption it used. The wider the gap, the more each dollar of exemption did.</p>
+    <div class="chips" id="chips" role="group" aria-label="Show"></div>
+    <div class="compare" id="compare"></div>
+    <p class="src" id="compare-note"></p>
+  </section>
+
+  <section class="panel" id="panel-states">
+    <h1>Your state can tax <em>the first few million, too.</em></h1>
+    <p class="lead">Twelve states and D.C. tax estates. Five tax the people who inherit. Maryland does both. Pick a state for its numbers.</p>
+    <div class="states"><div><div class="tiles" id="tiles"></div><div class="key" id="tile-key"></div></div><div class="state-card" id="state-card" aria-live="polite"></div></div>
+    <div class="state-lower"><section><h2>Where each state <em>starts</em></h2><div id="thresholds"></div></section><section><h2>Illinois, <em>by estate size</em></h2><div id="il"></div></section></div>
+    <p class="src" id="states-src"></p>
+  </section>
+</main>
+
+<div class="disclose"><div class="wrap">
+  <p><strong>About these examples.</strong> Every figure is a simplified illustration with steady growth and no fees. Real results depend on appraisals, interest rates, investment returns, how long you live and how carefully the documents are followed. Federal and state law can change, and some of these strategies can’t be undone.</p>
+  <p>Estate and trust work should be done with a qualified estate attorney and CPA, alongside your advisor team.</p>
+  <p>For wills, trusts, probate and beneficiary forms, see <a href="https://devanaire02.github.io/estate-planning-toolbox/" target="_blank" rel="noopener">The Estate Planning Toolbox</a>.</p>
+</div></div>
+<footer><div class="wrap"><span>A.A.I. Research Intelligence</span><span id="foot"></span></div></footer>
+
+<dialog id="figures" aria-labelledby="fig-h"></dialog>
+<noscript><p class="wrap" style="padding:2rem 0">This guide needs JavaScript turned on to show its examples.</p></noscript>
+</body>
+</html>

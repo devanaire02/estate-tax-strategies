@@ -1,0 +1,41 @@
+name: Monthly IRS rates
+
+on:
+  schedule:
+    # The IRS posts next month's rates around the 20th. The later runs are for late postings.
+    - cron: '23 14 20,24,28 * *'
+    - cron: '23 14 1 * *'
+  workflow_dispatch: {}       # "Run workflow" button
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rates
+  cancel-in-progress: false
+
+jobs:
+  rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the PDF reader
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Test
+        run: |
+          python -m unittest tests/test_rates.py
+          node tests/engine.test.mjs
+      - name: Pull the rates
+        run: python pipeline/rates.py
+      - name: Save
+        run: |
+          git config user.name "estate-rates-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rates.json
+          git diff --cached --quiet || git commit -m "IRS rates checked $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push

@@ -1,5 +1,7 @@
 // Checks the math against published examples and hand calculations. Run: node tests/engine.test.mjs
-import { ilTax, estateTax, models, marginal, pvFactor, round7520, creditTable } from '../js/engine.js';
+import { ilTax, estateTax, models, marginal, pvFactor, round7520, creditTable, grow, lifeFactor, examples } from '../js/engine.js';
+import { readMoney, readPct, readCount } from '../js/format.js';
+import { capsFor } from '../js/figures.js';
 let bad = 0;
 const near = (name, got, want, tol = 1) => { const ok = Math.abs(got - want) <= tol; if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${Math.round(got * 100) / 100}${ok ? '' : ` (expected ${want})`}`); };
 const yes = (name, v) => { if (!v) bad++; console.log(`${v ? 'ok  ' : 'FAIL'} ${name}`); };
@@ -37,4 +39,21 @@ near('SLAT: no tax drag, saved = 40% of growth', models.slat({ ...n, drag: 0 }, 
 { const r = models.couple({ ...n, growth: 0 }, { estate: 40e6, gap: 10, index: 0 }); near('Couple, portability, no growth', r.port.fed, 4e6); near('Couple, no election', r.simple.fed, 10e6); near('Couple, credit shelter equals portability without growth', r.shelter.total, r.port.total); }
 { const r = models.couple(c, { estate: 40e6, gap: 10, index: .025 }); yes('Couple: shelter beats portability with growth', r.shelter.total < r.port.total); near('Couple: Illinois piece', r.shelter.small, 4e6); near('Couple: Illinois-only piece', r.shelter.ilOnly, 11e6); yes('Heirs + tax = total', Math.abs(r.shelter.heirs + r.shelter.total - r.shelter.survivor - r.shelter.trust) < 1); }
 { const g = models.gifts(c, { people: 6, tuition: 60000 }); near('Gifts per year', g.yearly, 6 * 38000 + 60000); }
+console.log('Life annuity factors, against IRS Table S (2010CM)');
+for (const [age, i, f] of [[70, .06, 9.1605], [75, .06, 7.7843], [70, .05, 9.8828], [75, .05, 8.3056]]) near(`age ${age} at ${i * 100}%`, lifeFactor(age, i), f, 6e-5);
+
+console.log('More strategies: the example on each card');
+{ const x = examples.freeze(); near('Freeze: preferred, common and payments account for all the growth', x.good.common, grow(10e6, .10, 20) - .08 * 9e6 * (1.1 ** 20 - 1) / .1 - 9e6, 5); }
+{ const x = examples.scin(); near('Self-canceling note: paid plus canceled is the note', x.paid + x.canceled, x.note); }
+{ const x = examples.annuity(n); near('Annuity: payment times the factor is the asset', x.pay * lifeFactor(x.age, n.rates.r7520), x.worth); }
+{ const x = examples.installments(n, capsFor(2026)); near('Installments: now plus later is the tax', x.now + x.later, x.tax); near('Installments: one tenth each', x.each * 10, x.later); near('Installments: tax at 2%', x.low, capsFor(2026).installments * .4); }
+{ const x = examples.disclaimer(c); near('Disclaimer: Illinois tax on $12M', x.all, ilTax(12e6)); near('Disclaimer: on $8M', x.part, ilTax(8e6)); }
+{ const x = examples.ira(); near('IRA: top rate on $2M', x.tax, .37 * 2e6); }
+{ const x = examples.fund(); near('Fund: 35% of what is over the floor', x.saved, .35 * (1e6 - .005 * 5e6)); }
+{ const x = examples.upstream(c); near('Upstream: Illinois gains rate', x.tax, 4.5e6 * .2875); near('Upstream: parent in Illinois', x.ilParent, ilTax(5e6)); }
+{ const x = examples.moving(); near('Moving: Illinois share', x.left, ilTax(20e6) * .1); }
+
+console.log('Typed amounts');
+for (const [t, v] of [['40', 40e6], ['$12.5 million', 12.5e6], ['8,500,000', 8.5e6], ['750k', 750e3], ['1.2b', 1.2e9], ['2 billion', 2e9]]) near(t, readMoney(t), v, 1e-3);
+near('250 in a box that counts in thousands', readMoney('250', 1e3), 250e3); yes('words are not a number', isNaN(readMoney('abc')) && isNaN(readPct('')) && isNaN(readCount('x'))); near('6.5%', readPct('6.5%'), .065, 1e-9); near('25 years', readCount('25 years'), 25);
 console.log(bad ? `\n${bad} FAILED` : '\nAll passed'); process.exit(bad ? 1 : 0);

@@ -12,6 +12,11 @@ export const FIGURES = {
   2027: { fedExemption: 15480000, annualExclusion: 20000, gstExemption: 15480000, ilExemption: 4000000,
     source: 'IRS Rev. Proc. 2026-35; IRS Form 706 instructions; IRC §2631(c); Illinois Attorney General', lastVerified: '2026-12-14' }
 };
+// Smaller yearly amounts, used on the back of the More strategies cards. Not in the shared file: review each December.
+export const CAPS = {
+  2026: { specialUse: 1460000, nonCitizenGift: 194000, installments: 1940000, source: 'IRS Rev. Proc. 2025-32', lastVerified: '2026-12-14' },
+  2027: { specialUse: 1500000, nonCitizenGift: 201000, installments: 2010000, source: 'IRS Rev. Proc. 2026-35', lastVerified: '2026-12-14' }
+};
 export const RATES = {
   '2026-12': { r7520: 6.0, mid120: 5.91, short: 4.60, mid: 4.92, long: 5.36, ruling: 'Rev. Rul. 2026-24' }
 };
@@ -64,6 +69,7 @@ export async function refresh() {
 }
 const thisMonth = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
 export const years = () => Object.keys(FIGURES).map(Number).sort((a, b) => a - b);
+export const capsFor = y => CAPS[y] || CAPS[Math.max(...Object.keys(CAPS))];
 export function defaultYear() { const y = years(), now = new Date().getFullYear(); return y.filter(v => v <= now).pop() || y[0]; }
 // The rate month in effect: this month, or the latest earlier one on file.
 export function rateMonth() { const m = Object.keys(RATES).sort(), now = thisMonth(); return m.filter(k => k <= now).pop() || m[0]; }

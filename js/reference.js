@@ -34,6 +34,7 @@ export const LAW = [
 export const SOURCES = [
   ['Federal exemption, gift limit and caps', 'IRS Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027)', 'https://www.irs.gov/pub/irs-drop/rp-26-35.pdf'],
   ['Section 7520 and minimum loan rates', 'IRS, published monthly', 'https://www.irs.gov/businesses/small-businesses-self-employed/section-7520-interest-rates'],
+  ['Life tables, for the private annuity', 'IRS actuarial tables (2010CM)', 'https://www.irs.gov/retirement-plans/actuarial-tables'],
   ['Illinois estate tax', 'Illinois Attorney General, estate tax fact sheet', 'https://illinoisattorneygeneral.gov/Page-Attachments/EstateTaxInstructionFactSheet.pdf'],
   ['Other states', 'Tax Foundation, October 2026', 'https://taxfoundation.org/data/all/state/estate-inheritance-taxes/'],
   ['Recent cases', 'The Tax Adviser, November 2026', 'https://www.thetaxadviser.com/issues/2026/nov/recent-developments-in-estate-planning-2026/']

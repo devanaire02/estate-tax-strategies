@@ -188,5 +188,47 @@ export const models = {
   }
 };
 
+/* ---------- the twelve shorter strategies: one worked example each ---------- */
+export const INCOME_TOP = 0.37;           // top federal income tax rate
+// People still living, ages 70 to 109, per 100,000 births: IRS Table 2010CM, Treas. Reg. 20.2031-7(d)(7)(ii).
+const LIVING = [77957.53, 76429.84, 74797.63, 73049.33, 71177.55, 69174.83, 67044.59, 64773.93, 62366.05, 59795.5, 57080.84, 54213.71, 51205.27, 48059.88, 44808.51, 41399.79, 37895.25, 34313.98, 30700.82, 27106.68, 23586.75, 20198.02, 16996.17, 14032.08, 11348.23, 8975.66, 6931.56, 5218.26, 3823.64, 2722.99, 1882.11, 1261.08, 818.26, 513.72, 311.88, 183.02, 103.8, 56.91, 30.17, 15.48];
+// Value today of $1 a year for life, paid at year end, the way IRS Table S figures it. Ages 70 and up.
+export function lifeFactor(age, i) {
+  const l = a => LIVING[a - 70] || 0; let A = 0;
+  for (let a = age; a < 110; a++) A += (l(a) - l(a + 1)) / l(age) * Math.pow(1 + i, age - a - 1);
+  return (1 - A * (1 + i / 2)) / i;
+}
+export const examples = {
+  // The preferred is paid first each year; the common is whatever the business is worth beyond the preferred.
+  freeze({ value = 10e6, common = 1e6, rate = .08, years = 20 } = {}) {
+    const preferred = value - common, pay = preferred * rate;
+    const run = g => { let v = value, paid = 0; for (let y = 0; y < years; y++) { const up = v * (1 + g), q = Math.min(pay, up); paid += q; v = up - q; } return { v, paid, pref: Math.min(v, preferred), common: Math.max(0, v - preferred) }; };
+    return { value, gift: common, preferred, pay, years, hurdle: pay / value, good: run(.10), slow: run(.05) };
+  },
+  scin({ worth = 5e6, note = 6e6, term = 10, dies = 4 } = {}) {
+    const paid = note / term * dies; return { worth, note, term, dies, paid, canceled: note - paid, premium: note / worth - 1 };
+  },
+  annuity(c, { worth = 5e6, age = 70 } = {}) {
+    const pay = worth / lifeFactor(age, c.rates.r7520); return { worth, age, pay, even: worth / pay, after: n => pay * n };
+  },
+  installments(c, caps, { estate = 40e6, business = 24e6 } = {}) {
+    const tax = FED_RATE * Math.max(0, estate - c.fig.fedExemption), later = tax * business / estate;
+    return { estate, business, share: business / estate, tax, later, now: tax - later, each: later / 10, low: Math.min(later, FED_RATE * caps.installments) };
+  },
+  specialUse(caps, { market = 6e6, farm = 3e6 } = {}) {
+    const cut = Math.min(market - farm, caps.specialUse); return { market, farm, cut, counted: market - cut, saved: FED_RATE * cut, most: FED_RATE * caps.specialUse };
+  },
+  disclaimer(c, { estate = 12e6 } = {}) {
+    const down = c.fig.ilExemption, all = ilTax(estate), part = ilTax(estate - down); return { estate, down, all, part, saved: all - part };
+  },
+  qdot(c, { estate = 25e6 } = {}) { const tax = FED_RATE * Math.max(0, estate - c.fig.fedExemption); return { estate, tax }; },
+  ira({ ira = 2e6, stock = 2e6 } = {}) { const tax = INCOME_TOP * ira; return { ira, stock, tax, keepIra: ira - tax, more: stock - (ira - tax) }; },
+  // Gifts count only above 0.5% of income, and itemized deductions lose 2/37 at the top bracket, so they save 35%.
+  fund({ income = 5e6, gift = 1e6 } = {}) { const floor = .005 * income, counts = gift - floor; return { income, gift, floor, counts, saved: counts * INCOME_TOP * (1 - 2 / 37) }; },
+  upstream(c, { worth = 5e6, basis = 5e5 } = {}) { const gain = worth - basis; return { worth, basis, gain, rate: GAIN_RATE[c.state], tax: gain * GAIN_RATE[c.state], ilParent: ilTax(worth) }; },
+  // Illinois figures its tax on everything, then charges the share of the property that's in Illinois.
+  moving({ estate = 20e6, house = 2e6 } = {}) { const stay = ilTax(estate), left = stay * house / estate; return { estate, house, stay, left, share: house / estate, saved: stay - left }; }
+};
+
 // Section 7520 rate is 120% of the mid-term AFR, rounded to the nearest 0.2%.
 export const round7520 = mid120 => Math.round(mid120 / 0.2) * 0.2;

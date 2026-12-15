@@ -33,6 +33,8 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .bar .wrap{display:flex;align-items:center;gap:1.5rem;padding-block:.5rem}
 .wordmark{font-family:var(--serif);font-size:1.05rem;font-weight:600;white-space:nowrap}
 .wordmark span{font-weight:400}
+.hub{display:inline-block;margin-left:.85rem;padding-left:.85rem;border-left:1px solid var(--navy-line);font-size:.95em;font-weight:400;color:var(--on-navy);transition:color .25s}
+.hub:hover,.hub:focus-visible{color:#fff}
 .eyebrow{margin-left:auto;font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--on-navy)}
 .figbtn{background:none;border:1px solid var(--navy-line);border-radius:4px;color:#fff;font-size:.84rem;padding:.25rem .7rem;white-space:nowrap}
 .figbtn span{margin-left:.5em;color:var(--sky)}
@@ -398,6 +400,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem
   .group{grid-template-columns:7.4rem minmax(0,1fr)} .group ul{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
   .compare{overflow-x:auto} .compare table{min-width:900px} .compare thead th{position:static}
 }
+@media screen and (max-width:560px){.hub{display:block;width:max-content;margin:.1rem 0 0;padding:0;border:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* ===== Print: the open tab, every step ===== */
@@ -405,7 +408,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem
   @page{margin:12mm}
   html{font-size:10.5px} body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1rem;padding-top:.8rem}
-  .top{position:static} .tabs,.figbtn,.side,.pick,.rail,.scene,.nav,.try,.chips,.present-bar,.how,.c-more,.card::after,#sheet,.fb-nav,.btn.x{display:none!important}
+  .top{position:static} .tabs,.hub,.figbtn,.side,.pick,.rail,.scene,.nav,.try,.chips,.present-bar,.how,.c-more,.card::after,#sheet,.fb-nav,.btn.x{display:none!important}
   .wrap{width:100%} .bar .wrap,footer .wrap{padding-inline:1rem}
   .walk,.under{display:block} .ledger{margin-top:1rem}
   .book{border:0} .book .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}

@@ -5,118 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estate Tax Strategies | A.A.I. Research Intelligence</title>
 <meta name="description" content="Fifteen estate tax strategies, shown step by step: what crosses the line out of a taxable estate, and what counts against the exemption.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23101a42'/%3E%3Cpath d='M16 4v24' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M5 18h7v8H5z' fill='%231a7a35'/%3E%3Cpath d='M20 9h7v17h-7z' fill='%23d4a83a'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171717'/%3E%3Cg fill='%23dcbc7c'%3E%3Cpath d='M18 21h9v5h-9zM18 15h9v5h-9z'/%3E%3C/g%3E%3Cg fill='%23bfb9ac'%3E%3Cpath d='M4 21h9v5H4zM4 15h9v5H4zM4 9h9v5H4z'/%3E%3C/g%3E%3Cpath d='M15.5 4v24' stroke='%23fffdf8' stroke-width='1.6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#171717">
+<!-- if one file doesn't arrive, try again, up to three times, rather than stay blank -->
+<script>addEventListener('error',e=>{if(e.target.type!=='module'&&e.target.rel!=='stylesheet')return;const n=+sessionStorage.again||0;if(n<3){sessionStorage.again=n+1;setTimeout(()=>location.reload(),500)}},true);setTimeout(()=>document.querySelector('.page.on')&&sessionStorage.removeItem('again'),4000)</script>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
-<script type="module" src="js/app.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <pattern id="p-tax" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="pt-a" width="9" height="9"/><rect class="pt-b" width="4.5" height="9"/></pattern>
-  <pattern id="p-skip" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="ps-a" width="9" height="9"/><rect class="ps-b" width="2" height="9"/></pattern>
-</defs></svg>
 
-<div class="top" id="top">
-  <div class="bar"><div class="wrap">
-    <div class="wordmark">A.A.I. <span>Research Intelligence</span><a class="hub" href="https://devanaire02.github.io/estate-planning/">Estate Planning</a></div>
-    <div class="eyebrow">Strategic Guide · Estate Tax Strategies</div>
-    <button class="figbtn" id="figbtn" aria-haspopup="dialog"></button>
-  </div></div>
-  <nav class="tabs" aria-label="Sections"><div class="wrap">
-    <a href="#your-estate">Your estate</a>
-    <a href="#walk-throughs">Walk-throughs</a>
-    <a href="#more">More strategies</a>
-    <a href="#side-by-side">Side by side</a>
-    <a href="#states">States</a>
-  </div></nav>
-</div>
+<header class="top" id="top">
+  <div class="brand"><a id="home" href="#" aria-label="A.A.I. Research Intelligence. Back to the opening"><svg id="seal" viewBox="-52 -52 104 104" aria-hidden="true"></svg><span><b>A.A.I.</b> Research Intelligence</span></a><a class="hub work" href="https://devanaire02.github.io/estate-planning/">Estate Planning</a></div>
+  <div class="tools"><button class="line" id="figbtn" aria-haspopup="dialog"></button><button class="solid work" id="present" data-act="present">Present</button><button class="line show-only" data-act="full">Full view</button><button class="line show-only" data-act="present">Close</button></div>
+</header>
+<nav class="tabs work" id="tabs" aria-label="Sections">
+  <a href="#your-estate">Your estate</a>
+  <a href="#walk-throughs">Walk-throughs</a>
+  <a href="#more">More strategies</a>
+  <a href="#side-by-side">Side by side</a>
+  <a href="#states">States</a>
+</nav>
 
-<main class="wrap">
-  <section class="panel" id="panel-your-estate">
-    <h1>Every strategy moves value <em>across one line.</em></h1>
-    <p class="lead">On one side is what you own, taxed when you die. On the other is what your family already has. Start with what the tax would be if nothing moves.</p>
-    <div class="bill">
-      <form class="sentence" id="sentence" aria-label="About the estate"></form>
-      <div class="bars" id="bars"></div>
-      <p class="src" id="bars-note"></p>
-      <button class="how" data-sheet="figured" aria-haspopup="dialog">How this tax is figured</button>
-    </div>
-    <div class="map-head"><h2>Seven ways <em>to cross it.</em></h2><p>Each one trades something: access, control, flexibility or a step-up in cost basis. Pick a strategy to see it step by step.</p></div>
-    <div class="map" id="map"></div>
+<main id="main">
+  <section class="page p-open" id="page-opening" inert>
+    <div class="scene" id="scene" aria-hidden="true"></div>
+    <h1>Every strategy <br>moves value <i>across one line.</i></h1>
+    <p class="sub">On one side is what you own, taxed when you die. On the other is what your family already has. Start with what the tax would be if nothing moves.</p>
+    <p class="acts"><a class="pickd" href="#your-estate">Your estate</a><a class="line" href="#walk-throughs">Walk-throughs</a></p>
+    <p class="foot" data-foot></p>
   </section>
 
-  <section class="panel" id="panel-walk-throughs">
-    <div class="walk">
-      <nav class="side" id="side" aria-label="Strategies"></nav>
-      <div class="walk-main">
-        <label class="pick"><span>Strategy</span><select id="pick"></select></label>
-        <header class="walk-head"><h2 id="w-title"></h2><p class="lead" id="w-line"></p></header>
-        <div class="book" id="book">
-          <div class="present-bar"><b id="p-title"></b><select id="p-pick" aria-label="Strategy"></select><button class="btn plain" data-act="present">Close</button></div>
-          <div class="rail" id="rail" role="group" aria-label="Steps"></div>
-          <div class="scene">
-            <div class="viz" id="viz"><svg id="stage" role="img" aria-labelledby="say-h"></svg></div>
-            <div class="caption">
-              <div class="say" id="say" aria-live="polite"><h3 id="say-h"></h3><p id="say-p"></p></div>
-              <div class="meter" id="meter"></div>
-            </div>
-          </div>
-          <div class="nav">
-            <button class="btn" data-act="back">Back</button>
-            <button class="btn go" data-act="next">Next</button>
-            <span class="grow"></span>
-            <button class="btn plain" data-act="full">Full view</button>
-            <button class="btn plain" data-act="present" id="present">Present</button>
-          </div>
-          <div class="board" id="board"></div>
-        </div>
-        <div class="under">
-          <section class="try" aria-label="Change the numbers"><h3>Change the numbers</h3><div id="inputs"></div></section>
-          <section class="ledger"><h3 id="l-title">Side by side</h3><div id="ledger"></div><p class="src" id="l-note"></p><button class="how" id="l-how" data-sheet="next-dollar" aria-haspopup="dialog">How the tax is figured</button></section>
-        </div>
-        <div class="facts" id="facts"></div>
+  <section class="page p-estate" id="page-your-estate" inert>
+    <div class="hold"><div class="now"><h2>The tax <i>if nothing moves.</i></h2><div class="pic" id="bars" role="img" aria-label="The estate today and in 20 years, with the tax taken off the top"></div><div class="legend" id="bars-key"></div><p class="src" id="bars-note"></p></div></div>
+    <div class="cross"><div class="map-head"><h2>Seven ways <i>to cross it.</i></h2><p class="lead">Each one trades something: access, control, flexibility or a step-up in cost basis. Pick a strategy to see it step by step. Amounts outside the estate include growth where the example has it.</p></div>
+    <div class="ways" id="map"></div></div>
+    <div class="foot" data-about></div>
+  </section>
+
+  <section class="page p-walk" id="page-walk-throughs" inert>
+    <nav class="list work" id="list" aria-label="Strategies"></nav>
+    <div class="show">
+      <div class="view">
+        <div class="whead"><div><button class="pick show-only" id="pick" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"></button><h2 id="w-title"></h2><p class="lead work" id="w-line"></p></div><button class="line only-full" data-act="full">One step at a time</button></div>
+        <div class="steps work" id="steps" role="group" aria-label="Steps"></div>
+        <div class="pic" id="stage" role="img" aria-labelledby="say-h"></div>
+        <div class="board" id="board" hidden></div>
+        <div class="legend" id="legend" aria-label="What the slabs mean"></div>
       </div>
+      <div class="under work">
+        <section class="try" aria-label="Change the numbers"><h3>Change the numbers</h3><div id="inputs"></div></section>
+        <section class="ledger"><h3 id="l-title">Side by side</h3><div id="ledger"></div><p class="src" id="l-note"></p><button class="link" id="l-how" data-sheet="next-dollar" aria-haspopup="dialog">How the tax is figured</button></section>
+      </div>
+      <div class="facts work" id="facts"></div>
+      <div class="foot work" data-about></div>
     </div>
   </section>
 
-  <section class="panel" id="panel-more">
-    <h1>Twelve more, <em>for narrower situations.</em></h1>
+  <section class="page p-more" id="page-more" inert>
+    <h2>Twelve more, <i>for narrower situations.</i></h2>
     <p class="lead">These fit a particular asset, family or moment. Pick a card to turn it over: how it works, an example, and the questions clients ask.</p>
     <div class="cards" id="more-cards"></div>
-    <div class="law-head"><h2>What changed <em>lately</em></h2><p>Recent rulings and rules that touch the strategies on this site.</p></div>
+    <div class="law-head"><h2>What changed <i>lately</i></h2><p class="lead">Recent rulings and rules that touch the strategies on this site.</p></div>
     <div class="law" id="law"></div>
+    <div class="foot" data-about></div>
   </section>
 
-  <section class="panel" id="panel-side-by-side">
-    <h1>What moved, <em>and what counted.</em></h1>
-    <p class="lead">The gold bar is what ends up outside the taxable estate. The green bar is how much exemption it used. The wider the gap, the more each dollar of exemption did.</p>
+  <section class="page p-side" id="page-side-by-side" inert>
+    <h2>What moved, <i>and what counted.</i></h2>
+    <p class="lead">The gold bar is what ends up outside the taxable estate. The grey bar is how much exemption it used. The wider the gap, the more each dollar of exemption did.</p>
     <div class="chips" id="chips" role="group" aria-label="Show"></div>
     <div class="compare" id="compare"></div>
     <p class="src" id="compare-note"></p>
-    <button class="how" data-sheet="next-dollar" aria-haspopup="dialog">How “tax avoided” is figured</button>
+    <button class="link" data-sheet="next-dollar" aria-haspopup="dialog">How “tax avoided” is figured</button>
+    <div class="foot" data-about></div>
   </section>
 
-  <section class="panel" id="panel-states">
-    <h1>Your state can tax <em>the first few million, too.</em></h1>
-    <p class="lead">Twelve states and D.C. tax estates. Five tax the people who inherit. Maryland does both. Pick a state for its numbers.</p>
-    <div class="states"><div><div class="tiles" id="tiles"></div><div class="key" id="tile-key"></div></div><div class="state-card" id="state-card" aria-live="polite"></div></div>
-    <div class="state-lower"><section><h2>Where each state <em>starts</em></h2><div id="thresholds"></div></section><section><h2>Illinois, <em>by estate size</em></h2><div id="il"></div></section></div>
-    <p class="src" id="states-src"></p>
+  <section class="page p-states" id="page-states" inert>
+    <div class="map"><h2>Your state can tax <i>the first few million, too.</i></h2>
+      <p class="lead">Twelve states and D.C. tax estates. Five tax the people who inherit. Maryland does both. Pick a state for its numbers.</p>
+      <div class="tiles" id="tiles"></div>
+      <div class="legend" id="tile-key"></div></div>
+    <div class="pair"><section><h2>Where each state <i>starts</i></h2><div id="thresholds"></div></section><section><h2>Illinois, <i>by estate size</i></h2><div id="il"></div></section></div>
+    <div class="foot"><p class="src" id="states-src"></p><div data-about></div></div>
   </section>
 </main>
 
-<div class="disclose"><div class="wrap">
-  <p><strong>About these examples.</strong> Every figure is a simplified illustration with steady growth and no fees. Real results depend on appraisals, interest rates, investment returns, how long you live and how carefully the documents are followed. Federal and state law can change, and some of these strategies can’t be undone.</p>
-  <p>Estate and trust work should be done with a qualified estate attorney and CPA, alongside your advisor team.</p>
-  <p>For wills, trusts, probate and beneficiary forms, see <a href="https://devanaire02.github.io/estate-planning-toolbox/" target="_blank" rel="noopener">The Estate Planning Toolbox</a>.</p>
-</div></div>
-<footer><div class="wrap"><span>A.A.I. Research Intelligence</span><span id="foot"></span></div></footer>
+<!-- the band: the words and the big numbers for whatever is above it -->
+<aside class="band" id="band">
+  <div class="b-estate" data-for="opening your-estate"><form class="sent" id="sentence" aria-label="About the estate"></form><div id="e-panel" aria-label="The tax if nothing moves" aria-live="polite"></div></div>
+  <div class="b-walk" id="w-panel" data-for="walk-throughs">
+    <div class="ctl work"><button class="solid" data-act="next">Next</button><button class="line" data-act="back">Back</button><button class="line" data-act="full">Full view</button></div>
+    <div class="caption" id="say" aria-live="polite"><h3 class="pt" id="say-h"></h3><p class="say" id="say-p"></p></div>
+    <div class="caption" id="meter"></div>
+    <div class="caption" id="answer"></div>
+  </div>
+  <div class="b-state" id="state-card" data-for="states" aria-live="polite"></div>
+</aside>
 
+<nav class="bar show-only" aria-label="Presentation"><ol id="rail"></ol><div class="ctl"><button class="line" data-act="back">Back</button><button class="solid" data-act="next">Next</button></div></nav>
+
+<div class="pop" id="menu" role="dialog" aria-label="Pick a strategy" hidden></div>
 <dialog id="figures" aria-labelledby="fig-h"></dialog>
 <dialog id="flip" aria-labelledby="fb-h"><div id="flip-front" aria-hidden="true"></div><div id="flip-back"></div></dialog>
 <dialog id="sheet" aria-labelledby="sh-h"></dialog>
-<noscript><p class="wrap" style="padding:2rem 0">This guide needs JavaScript turned on to show its examples.</p></noscript>
+<noscript><p style="position:fixed;inset:8rem 2rem auto;color:#151515">This guide needs JavaScript turned on to show its examples.</p></noscript>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

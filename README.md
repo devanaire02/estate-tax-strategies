@@ -37,11 +37,34 @@ The page carries a built-in copy of the first two, so it still works when a sour
 - `js/strategies.js`: the words, steps and sliders for each strategy.
 - `js/explain.js`: the longer explanations: the back of each card, the terms, the rulings and how numbers are figured.
 - `js/panels.js`: the turning card and the side drawer.
-- `js/stage.js`: draws the picture. `js/app.js`: runs the page.
+- `js/stage.js`: the picture. Who holds what, as stacks of slabs either side of one line, and how the slabs move from one step to the next.
+- `js/slabs.js`: what a slab is made of: its colors, light, shadow and edges.
+- `js/walk.js`: puts a strategy's picture on the page, one step at a time, or all at once for Full view and paper.
+- `js/glyphs.js`: the small pictures on Your estate and in the keys. `js/app.js`: runs the page.
 - `js/figures.js`: yearly figures and rates. `js/reference.js`: states, rulings, sources.
-- `css/site.css`: the look. Every color is a token in the first block.
+- `css/site.css`: the look. Every color is a token in the first block. `css/fonts.css`: Newsreader and Archivo, built in.
 
-There is no build step. Edit, test, push to `main`.
+The site itself has no build step. `node tools/build.mjs` joins everything into `Estate Tax Strategies.html`, one file that opens with a double-click.
+
+## The picture
+
+Money is solid. Each picture says what one slab is worth. One upright line is the edge of the taxable estate: inside it on the left, in shade, outside it on the right, in the light. A move is slabs lifting off one stack and crossing, and they change color as they pass the line.
+
+| Slab or mark | Means |
+| --- | --- |
+| Gold | The family's. Lighter gold is growth |
+| Grey | What the estate tax still counts. Lighter grey is growth that still counts |
+| Black (ivory on the dark band) | State tax |
+| Copper | Federal tax |
+| Dashed gold outline | Moved without using exemption |
+| Dashed grey outline | A promise to pay, such as a note |
+| White with dots | Charity |
+| Faint outline | Where slabs used to be |
+| Fine gold line, dots at its ends | A right or a promise between two people or trusts. Nothing moves |
+
+Every person or trust keeps its own spot from the first step to the last. Slabs move only on a click or a key, except once on the opening. A step finishes before the next can start, and Back plays the same move in reverse. If an amount grows a lot, the view pulls back once, so a slab looks smaller but is worth the same.
+
+The words and the big numbers sit in the dark band under the picture. If a file doesn't arrive, the page tries again by itself, up to three times.
 
 ## Tests
 
@@ -52,6 +75,6 @@ node tests/check.mjs
 node tests/check.mjs --url https://devanaire02.github.io/estate-tax-strategies/
 ```
 
-`check.mjs` uses Playwright. It steps through every strategy, card and drawer at six window sizes and looks for errors, unexpected requests and text that runs over.
+`check.mjs` uses Playwright. It steps through every strategy, card and drawer at six window sizes (1918×1430, 1920×1030 and 1366×768, each also at 150% zoom) and looks for errors, unexpected requests, words on top of each other or past the dark band, and anything that has to scroll in Present. It also tries 29 estate sizes, married and single, with and without Illinois tax. `--size half` runs one size, `--size rest` everything else, and `--shots DIR` saves pictures.
 
 Educational illustration. Not tax or investment advice.

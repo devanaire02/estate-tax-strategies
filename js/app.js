@@ -1,7 +1,7 @@
 import { FIGURES, capsFor, refresh, years, defaultYear, rateMonth, currentRates, monthName } from './figures.js';
 import { estateTax, ilTax, grow, marginal } from './engine.js';
 import { STRATEGIES, GROUPS, MORE } from './strategies.js';
-import { STATES, TILES, LAW, SOURCES, STATES_CHECKED, STATES_SOURCE } from './reference.js';
+import { STATE_IDS, stateIn, TILES, LAW, SOURCES } from './reference.js';
 import { $, S, pct, exact, readMoney, readPct, readCount } from './format.js';
 import { setup, glossary, openBrief, closeAll, anyOpen } from './panels.js';
 import { calm } from './slabs.js';
@@ -181,19 +181,21 @@ function compare() {
   q('#compare-note').textContent = `Each row uses that strategy’s own example and the numbers set in its walk-through, so compare the gap between the bars, not one row with another. Values are after ${set.years} years at ${pct(set.growth)} where a strategy doesn’t set its own, ${set.state === 'IL' ? 'for an Illinois resident' : 'with no state estate tax'}.`;
 }
 function states() {
-  q('#tiles').innerHTML = Object.entries(TILES).map(([k, [x, y]]) => { const s = STATES[k], at = `grid-area:${y + 1}/${x + 1}`;
+  const all = Object.fromEntries(STATE_IDS.map(k => [k, stateIn(k, set.year)]));
+  q('#tiles').innerHTML = Object.entries(TILES).map(([k, [x, y]]) => { const s = all[k], at = `grid-area:${y + 1}/${x + 1}`;
     return s ? `<button class="tile ${s.est && s.inh ? 'b' : s.est ? 'e' : 'i'}" data-tile="${k}" style="${at}" aria-label="${s.n}" aria-pressed="${k === picked}">${k}<em>${s.est ? S(s.est[0]) : s.inh[1] + '%'}</em></button>` : `<span class="tile" style="${at}">${k}</span>`; }).join('');
   q('#tile-key').innerHTML = '<span><i class="tile e"></i>Estate tax</span><span><i class="tile i"></i>Inheritance tax</span><span><i class="tile b"></i>Both</span>';
-  const F = FIGURES[2026].fedExemption, s = STATES[picked], r = (a, b) => a === b ? `${a}%` : `${a}% to ${b}%`;
+  const F = FIGURES[set.year].fedExemption, s = all[picked], r = (a, b) => a === b ? `${a}%` : `${a}% to ${b}%`;
   q('#state-card').innerHTML = `<div class="sc-name"><h2>${s.n}</h2>${s.note ? `<p>${s.note}</p>` : ''}<p class="sc-how">${s.est ? `<button class="link" data-sheet="${picked === 'IL' ? 'illinois' : 'state-estate'}" aria-haspopup="dialog">${picked === 'IL' ? 'How Illinois figures its tax' : 'How a state estate tax works'}</button>` : ''}${s.inh ? '<button class="link" data-sheet="inheritance" aria-haspopup="dialog">How an inheritance tax works</button>' : ''}</p></div>` +
-    (s.est ? `<div class="sc-big"><b>${$(s.est[0])}</b><span>estate tax exemption</span></div><div class="sc-big"><b>${r(s.est[1], s.est[2])}</b><span>estate tax rate</span></div>` : '') +
+    (s.est ? `<div class="sc-big"><b>${$(s.est[0])}</b><span>${s.est[3]} estate tax exemption</span>${s.est[3] < set.year ? `<p>${set.year} isn’t published yet.</p>` : ''}</div><div class="sc-big"><b>${r(s.est[1], s.est[2])}</b><span>estate tax rate</span></div>` : '') +
     (s.inh ? `<div class="sc-big"><b>${r(s.inh[0], s.inh[1])}</b><span>inheritance tax rate</span><p>${s.inh[2]}.</p></div>` : '') +
-    (s.est && s.est[0] < F ? `<div class="sc-big sc-gap"><b>${$(F - s.est[0])}</b><p>of a ${$(F)} estate is past ${s.n}’s exemption, even though no federal tax is due.</p></div>` : '');
-  const list = Object.entries(STATES).filter(([, v]) => v.est).sort((a, b) => a[1].est[0] - b[1].est[0]);
+    (s.est && s.est[0] < F ? `<div class="sc-big sc-gap"><b>${$(F - s.est[0])}</b><p>of a ${exact(F)} estate is past ${s.n}’s exemption, even though no federal tax is due.</p></div>` : '');
+  const list = Object.entries(all).filter(([, v]) => v.est).sort((a, b) => a[1].est[0] - b[1].est[0]);
   q('#thresholds').innerHTML = `<div class="th">${list.map(([k, v]) => `<div class="${k === picked ? 'on' : ''}"><span>${v.n}</span><i class="t-st" style="width:${v.est[0] / F * 100}%"></i><b>${S(v.est[0])}</b></div>`).join('')}<div class="fed"><span>Federal</span><i class="t-fed" style="width:100%"></i><b>${S(F)}</b></div></div>`;
   q('#il').innerHTML = `<table><thead><tr><th scope="col">Estate</th><th scope="col" class="n">Illinois tax</th><th scope="col" class="n">Share of the estate</th></tr></thead><tbody>${[4e6, 5e6, 6e6, 8e6, 10e6, 15e6, 20e6, 30e6, 50e6].map(v => { const t = ilTax(v); return `<tr><th scope="row">${$(v)}</th><td class="n">${t ? $(t) : 'None'}</td><td class="n">${t ? pct(t / v) : '–'}</td></tr>`; }).join('')}</tbody></table>
     <p class="src">The first $1 million over $4 million costs about 29 cents on the dollar. Illinois has no gift tax, but taxable lifetime gifts count toward the $4 million.</p>`;
-  q('#states-src').innerHTML = `Source: <a href="${STATES_SOURCE.url}" target="_blank" rel="noopener">${STATES_SOURCE.text}</a>. Illinois amounts follow the Attorney General’s method. Last checked ${longDate(STATES_CHECKED)}.`;
+  const late = list.filter(([, v]) => v.est[3] < set.year).map(([, v]) => v.n).sort();
+  q('#states-src').innerHTML = `Source: ${s.sources.map(x => `<a href="${x.u}" target="_blank" rel="noopener">${x.t}</a>`).join(' and ')}. Last checked ${longDate(s.checked)}. Pick another state for its source. Illinois amounts follow the Attorney General’s method.${late.length ? ` ${late.join(' and ')} ${late.length > 1 ? 'haven’t' : 'hasn’t'} published ${set.year} amounts yet, so ${late.length > 1 ? 'their latest are' : 'its latest is'} shown.` : ''}`;
 }
 
 /* ================= Figures and sources ================= */
@@ -207,7 +209,7 @@ function figures() {
     <h3>IRS rates for ${monthName(m)}</h3>
     <table><tbody><tr><th scope="row">Section 7520 rate (GRATs, home trusts, charitable trusts)</th><td class="n">${pct(r.r7520)}</td></tr><tr><th scope="row">Loans up to 3 years</th><td class="n">${pct(r.short, 2)}</td></tr><tr><th scope="row">Loans over 3 and up to 9 years</th><td class="n">${pct(r.mid, 2)}</td></tr><tr><th scope="row">Loans over 9 years</th><td class="n">${pct(r.long, 2)}</td></tr></tbody></table>
     <p class="src">${r.ruling}, annual compounding. The IRS sets these each month, and this guide updates with them.</p>
-    <h3>Sources</h3><ul class="sources">${SOURCES.map(([a, b, u]) => `<li><b>${a}</b> <a href="${u}" target="_blank" rel="noopener">${b}</a></li>`).join('')}</ul>`;
+    <h3>Sources</h3><ul class="sources">${SOURCES.map(([a, b, u]) => `<li><b>${a}</b> ${u ? `<a href="${u}" target="_blank" rel="noopener">${b}</a>` : b}</li>`).join('')}</ul>`;
 }
 
 /* ================= Screens, clicks and keys ================= */

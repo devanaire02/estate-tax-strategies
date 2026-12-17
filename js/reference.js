@@ -1,26 +1,43 @@
-// State taxes and recent law. Reviewed each December; the page shows the date below.
-export const STATES_CHECKED = '2026-12-14';
-export const STATES_SOURCE = { text: 'Tax Foundation, state estate and inheritance taxes as of October 1, 2026', url: 'https://taxfoundation.org/data/all/state/estate-inheritance-taxes/' };
-// est: [exemption, lowest rate %, highest rate %]   inh: [lowest %, highest %, what's exempt]
-export const STATES = {
-  CT: { n: 'Connecticut', est: [15e6, 12, 12], note: 'Matches the federal exemption, and also taxes lifetime gifts.' },
-  HI: { n: 'Hawaii', est: [5.49e6, 10, 20] },
-  IL: { n: 'Illinois', est: [4e6, 0.8, 16], note: 'Not indexed for inflation, and spouses can’t share it. Passing $4 million brings the whole estate into the calculation.' },
-  ME: { n: 'Maine', est: [7.16e6, 8, 12] },
-  MD: { n: 'Maryland', est: [5e6, 0.8, 16], inh: [0, 10, 'Close family is exempt. Others owe above $1,000'], note: 'The only state with both taxes.' },
-  MA: { n: 'Massachusetts', est: [2e6, 0.8, 16] },
-  MN: { n: 'Minnesota', est: [3e6, 13, 16] },
-  NY: { n: 'New York', est: [7.35e6, 3.06, 16], note: 'Estates more than 5% over the exemption lose it entirely.' },
-  OR: { n: 'Oregon', est: [1e6, 10, 16], note: 'The lowest exemption in the country.' },
-  RI: { n: 'Rhode Island', est: [1838056, 0.8, 16] },
-  VT: { n: 'Vermont', est: [5e6, 16, 16] },
-  WA: { n: 'Washington', est: [3e6, 10, 20], note: 'New exemption and rates took effect July 1, 2026.' },
-  DC: { n: 'District of Columbia', est: [4988400, 11.2, 16] },
-  KY: { n: 'Kentucky', inh: [0, 16, 'Close family is exempt. Others owe above small amounts'] },
-  NE: { n: 'Nebraska', inh: [0, 15, 'Close family is exempt up to $100,000 each'] },
-  NJ: { n: 'New Jersey', inh: [0, 16, 'Spouses, children and parents are exempt'] },
-  PA: { n: 'Pennsylvania', inh: [0, 15, 'Spouses are exempt. Children pay a lower rate than others'] }
+// What the States tab says about each state, recent law, and sources. Reviewed each December.
+// The state amounts, rates, sources and dates come from the shared state file: see js/states.js and mergeStates in js/figures.js.
+import { FIGURES, STATES } from './figures.js';
+import { $ } from './format.js';
+// n: name   note: what stands out   heirs: who is exempt from an inheritance tax. ex is the exemption on file for the year
+const WORDS = {
+  CT: { n: 'Connecticut', note: () => 'Matches the federal exemption, and also taxes lifetime gifts.' },
+  HI: { n: 'Hawaii' },
+  IL: { n: 'Illinois', note: ex => `Not indexed for inflation, and spouses can’t share it. Passing ${$(ex)} brings the whole estate into the calculation.` },
+  ME: { n: 'Maine' },
+  MD: { n: 'Maryland', note: () => 'The only state with both taxes.', heirs: () => 'Close family is exempt. Others owe above $1,000' },
+  MA: { n: 'Massachusetts' },
+  MN: { n: 'Minnesota' },
+  NY: { n: 'New York', note: () => 'Estates more than 5% over the exemption lose it entirely.' },
+  OR: { n: 'Oregon', note: () => 'The lowest exemption in the country.' },
+  RI: { n: 'Rhode Island' },
+  VT: { n: 'Vermont' },
+  WA: { n: 'Washington', note: () => 'New exemption and rates took effect July 1, 2026.' },
+  DC: { n: 'District of Columbia' },
+  KY: { n: 'Kentucky', heirs: () => 'Close family is exempt. Others owe above small amounts' },
+  NE: { n: 'Nebraska', heirs: t => `Close family is exempt up to ${$(t.children[0][0])} each` },
+  NJ: { n: 'New Jersey', heirs: () => 'Spouses, children and parents are exempt' },
+  PA: { n: 'Pennsylvania', heirs: () => 'Spouses are exempt. Children pay a lower rate than others' }
 };
+export const STATE_IDS = Object.keys(WORDS);
+/* One state as the page shows it in a given year.
+   est: [exemption, lowest rate %, highest rate %, the year that exemption is for]   inh: [lowest %, highest %, what's exempt] */
+export function stateIn(k, year) {
+  const s = STATES[k], w = WORDS[k], out = { n: w.n, sources: [], checked: [s.checked, s.estate && s.estate.checked].filter(Boolean).sort().pop() };
+  if (s.estate) {
+    const { byYear, table, indexed, method, source } = s.estate, on = Object.keys(byYear).filter(y => byYear[y] !== null).map(Number).sort((a, b) => a - b);
+    const of = on.filter(y => y <= year).pop() || on[0], ex = k === 'IL' ? FIGURES[year].ilExemption : byYear[of];     // Illinois matches the walk-throughs
+    /* a bracket that ends below the exemption never applies, where only the part over it is taxed on the state's own table */
+    const rates = table.filter((r, i) => r[2] > 0 && !(method === 'whole' && table[i + 1] && table[i + 1][0] <= ex)).map(r => r[2]);
+    out.est = [ex, Math.min(...rates), Math.max(...rates), indexed ? of : year]; out.sources.push(source);
+    if (w.note) out.note = w.note(ex);
+  }
+  if (s.inherit) { out.inh = [0, Math.max(...Object.values(s.inherit).flat().map(r => r[2])), w.heirs(s.inherit)]; out.sources.push(s.inheritSource); }
+  return out;
+}
 export const TILES = { AK: [0, 0], ME: [10, 0], VT: [9, 1], NH: [10, 1], WA: [0, 2], ID: [1, 2], MT: [2, 2], ND: [3, 2], MN: [4, 2], IL: [5, 2], WI: [6, 2], MI: [7, 2], NY: [8, 2], RI: [9, 2], MA: [10, 2], OR: [0, 3], NV: [1, 3], WY: [2, 3], SD: [3, 3], IA: [4, 3], IN: [5, 3], OH: [6, 3], PA: [7, 3], NJ: [8, 3], CT: [9, 3], CA: [0, 4], UT: [1, 4], CO: [2, 4], NE: [3, 4], MO: [4, 4], KY: [5, 4], WV: [6, 4], VA: [7, 4], MD: [8, 4], DE: [9, 4], AZ: [1, 5], NM: [2, 5], KS: [3, 5], AR: [4, 5], TN: [5, 5], NC: [6, 5], SC: [7, 5], DC: [8, 5], OK: [3, 6], LA: [4, 6], MS: [5, 6], AL: [6, 6], GA: [7, 6], HI: [0, 7], TX: [3, 7], FL: [8, 7] };
 
 export const LAW = [
@@ -36,6 +53,6 @@ export const SOURCES = [
   ['Section 7520 and minimum loan rates', 'IRS, published monthly', 'https://www.irs.gov/businesses/small-businesses-self-employed/section-7520-interest-rates'],
   ['Life tables, for the private annuity', 'IRS actuarial tables (2010CM)', 'https://www.irs.gov/retirement-plans/actuarial-tables'],
   ['Illinois estate tax', 'Illinois Attorney General, estate tax fact sheet', 'https://illinoisattorneygeneral.gov/Page-Attachments/EstateTaxInstructionFactSheet.pdf'],
-  ['Other states', 'Tax Foundation, October 2026', 'https://taxfoundation.org/data/all/state/estate-inheritance-taxes/'],
+  ['Other states', 'Each state’s tax agency or statute. Pick a state on the States tab for its link'],
   ['Recent cases', 'The Tax Adviser, November 2026', 'https://www.thetaxadviser.com/issues/2026/nov/recent-developments-in-estate-planning-2026/']
 ];

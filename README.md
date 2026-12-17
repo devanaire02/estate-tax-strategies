@@ -27,9 +27,14 @@ On **More strategies**, click a card to turn it over. → and ← go to the next
 | Exemptions, annual gift limit | The shared [figures file](https://devanaire02.github.io/figures/figures.json) | When that file is updated each December |
 | IRS section 7520 rate and applicable federal rates | `data/rates.json`, from irs.gov | By itself, every month (`.github/workflows/rates.yml`) |
 | Non-citizen spouse gift limit, special-use and installment caps | `CAPS` in `js/figures.js` | By hand, each December, from the IRS's yearly Rev. Proc. |
-| State exemptions and rates, recent rulings | `js/reference.js` | By hand. Check once a year |
+| State exemptions, rates, sources and dates | The shared [state file](https://devanaire02.github.io/figures/states.json), also read by Estate Plan, Connected | Checked every month; New York and Connecticut add new years by themselves. The other states change at the quarterly "State tax review" in the [figures project](https://github.com/devanaire02/figures) |
+| Recent rulings, and the sentence about each state | `js/reference.js` | By hand. Check once a year |
 
-The page carries a built-in copy of the first two, so it still works when a source can't be reached. A pulled figure outside a sensible range is ignored.
+The page carries a built-in copy of everything it pulls, so it still works when a source can't be reached. A pulled figure outside a sensible range is ignored.
+
+The States tab follows the year in "Figures". Where a state hasn't published that year, it shows the latest amount and says which year it's for. A state that adds or drops a tax, or changes how it figures one, is left as it was until this page is changed too. So is the Illinois calculation itself, in `js/engine.js`.
+
+`node tools/make-states.mjs` refreshes the built-in copy of the state figures, `js/states.js`. Once a year is enough.
 
 ## Files
 
@@ -41,7 +46,7 @@ The page carries a built-in copy of the first two, so it still works when a sour
 - `js/slabs.js`: what a slab is made of: its colors, light, shadow and edges.
 - `js/walk.js`: puts a strategy's picture on the page, one step at a time, or all at once for Full view and paper.
 - `js/glyphs.js`: the small pictures on Your estate and in the keys. `js/app.js`: runs the page.
-- `js/figures.js`: yearly figures and rates. `js/reference.js`: states, rulings, sources.
+- `js/figures.js`: yearly figures and rates, and how the published files are read. `js/states.js`: the built-in state figures. `js/reference.js`: what the page says about each state, rulings, sources.
 - `css/site.css`: the look. Every color is a token in the first block. `css/fonts.css`: Newsreader and Archivo, built in.
 
 The site itself has no build step. `node tools/build.mjs` joins everything into `Estate Tax Strategies.html`, one file that opens with a double-click.
@@ -70,6 +75,7 @@ The words and the big numbers sit in the dark band under the picture. If a file 
 
 ```
 node tests/engine.test.mjs
+node tests/states.test.mjs --live
 python3 -m unittest tests/test_rates.py
 node tests/check.mjs
 node tests/check.mjs --url https://devanaire02.github.io/estate-tax-strategies/

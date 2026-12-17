@@ -164,6 +164,30 @@ console.log('links, the strategy list and real mouse clicks');
   await click('#figbtn'); await click('[data-year="2027"]'); if (!/2027/.test(await page.locator('#figbtn').innerText())) fail('the year should change'); await click('[data-act=close-fig]'); if (await page.locator('#figures[open]').count()) fail('Close should close the figures');
   await page.close();
 }
+console.log('states: the year, the sources and the shared file');
+for (const [w, h] of [[1918, 1430], [1366, 768]]) {
+  const page = await open(w, h); await page.goto(url + '#states'); await ready(page); await page.waitForTimeout(400);
+  const card = async k => { await page.locator(`[data-tile=${k}]`).click(); for (const m of await inspect(page)) fail(`${w} state ${k}: ${m}`); return (await page.locator('#state-card').innerText()) + ' | ' + (await page.locator('#states-src').innerText()); };
+  const ids = await page.locator('[data-tile]').evaluateAll(a => a.map(n => n.dataset.tile)); if (ids.length !== 17) fail('the map should have 17 states to pick');
+  for (const year of [2026, 2027]) {
+    await page.locator('#figbtn').click(); await page.locator(`[data-year="${year}"]`).click(); await page.locator('[data-act=close-fig]').click();
+    for (const k of ids) { const t = await card(k); if (!/Last checked \w+ \d+, 20\d\d/.test(t)) fail(`${k}: no date`); if (!await page.locator('#states-src a[href^="https://"]').count()) fail(`${k}: no source`); }
+    const ny = await card('NY'), me = await card('ME'); if (!ny.includes(year === 2026 ? '$7.35 million' : '$7.59 million') || !ny.includes(`${year} estate tax exemption`)) fail(`New York, ${year}`);
+    if (!/2026 estate tax exemption/.test(me) && year === 2026) fail('Maine, 2026');
+  }
+  await page.close();
+}
+{ /* the shared file gains a year: the page shows it, and still has it when the file can't be reached next time */
+  const ctx = await browser.newContext({ viewport: { width: 1918, height: 1430 }, reducedMotion: 'reduce' }), page = await ctx.newPage(); page.on('pageerror', e => fail(e.message)); let up = true;
+  const { STATES } = await import('../js/states.js'), f = JSON.parse(JSON.stringify(STATES)); f.ME.checked = '2027-01-05'; f.ME.estate.byYear[2027] = 7390000; f.NY.estate.method = 'new'; f.NY.checked = '2027-01-05'; f.NY.estate.byYear[2027] = 9e6;
+  await page.route('**/states.json', r => up ? r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ states: f }) }) : r.abort());
+  for (const when of ['a new file', 'the file can’t be reached']) {
+    await page.goto('about:blank'); await page.goto(url + '#states'); await ready(page); await page.waitForTimeout(900); await page.locator('#figbtn').click(); await page.locator('[data-year="2027"]').click(); await page.locator('[data-act=close-fig]').click();
+    await page.locator('[data-tile=ME]').click(); if (!/\$7\.39 million[\s\S]*2027 estate tax exemption/.test(await page.locator('#state-card').innerText()) || !/January 5, 2027/.test(await page.locator('#states-src').innerText())) fail(`${when}: Maine should show its new amount and date`);
+    await page.locator('[data-tile=NY]').click(); if (!/\$7\.59 million/.test(await page.locator('#state-card').innerText())) fail(`${when}: a state that changed its method should be left alone`); up = false;
+  }
+  await ctx.close();
+}
 console.log('cards: keys, links and typed amounts');
 {
   const page = await open(1918, 1430); await page.goto(url + '#more/upstream'); await ready(page); await page.waitForTimeout(200);

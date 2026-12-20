@@ -104,7 +104,7 @@ function recompute() {
 }
 function choose(s, at = 0) {
   here = s; full = false; layoutFull();
-  q('#w-title').innerHTML = s.title; q('#w-line').textContent = s.line; glossary(q('#w-line'), { skip: [s.id] }); q('#pick').textContent = 'Pick a strategy';
+  { const [k, t = ''] = s.title.split(': <em>'), st = t.replace('</em>', ''); q('#w-kick').textContent = k; q('#w-title').innerHTML = st ? st[0].toUpperCase() + st.slice(1) + '.' : k; } q('#w-line').textContent = s.line; glossary(q('#w-line'), { skip: [s.id] }); q('#pick').textContent = 'Pick a strategy';
   qa('#list a').forEach(a => a.dataset.id === s.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); const on = q('#list [aria-current]'), box = q('#list'); if (on.offsetTop < box.scrollTop || on.offsetTop + on.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = on.offsetTop - box.clientHeight / 3;
   q('#inputs').innerHTML = s.inputs.map(i => slider(i, inputs[s.id][i.k], 'data-in')).join('') + `<h4>Shared by every example</h4>` +
     SHARED.map(i => slider(i, set[i.k], 'data-set')).join('') +

@@ -29,15 +29,16 @@
 <main id="main">
   <section class="page p-open" id="page-opening" inert>
     <div class="scene" id="scene" aria-hidden="true"></div>
-    <h1>Every strategy <br>moves value <i>across one line.</i></h1>
+    <p class="kicker">Every strategy</p>
+    <h1>Moves value <br>across one line.</h1>
     <p class="sub">On one side is what you own, taxed when you die. On the other is what your family already has. Start with what the tax would be if nothing moves.</p>
     <p class="acts"><a class="pickd" href="#your-estate">Your estate</a><a class="line" href="#walk-throughs">Walk-throughs</a></p>
     <p class="foot" data-foot></p>
   </section>
 
   <section class="page p-estate" id="page-your-estate" inert>
-    <div class="hold"><div class="now"><h2>The tax <i>if nothing moves.</i></h2><div class="pic" id="bars" role="img" aria-label="The estate today and in 20 years, with the tax taken off the top"></div><div class="legend" id="bars-key"></div><p class="src" id="bars-note"></p></div></div>
-    <div class="cross"><div class="map-head"><h2>Seven ways <i>to cross it.</i></h2><p class="lead">Each one trades something: access, control, flexibility or a step-up in cost basis. Pick a strategy to see it step by step. Amounts outside the estate include growth where the example has it.</p></div>
+    <div class="hold"><div class="now"><p class="kicker">Your estate</p><h2>The tax if nothing moves.</h2><div class="pic" id="bars" role="img" aria-label="The estate today and in 20 years, with the tax taken off the top"></div><div class="legend" id="bars-key"></div><p class="src" id="bars-note"></p></div></div>
+    <div class="cross"><div class="map-head"><p class="kicker">The strategies</p><h2>Seven ways to cross it.</h2><p class="lead">Each one trades something: access, control, flexibility or a step-up in cost basis. Pick a strategy to see it step by step. Amounts outside the estate include growth where the example has it.</p></div>
     <div class="ways" id="map"></div></div>
     <div class="foot" data-about></div>
   </section>
@@ -46,7 +47,7 @@
     <nav class="list work" id="list" aria-label="Strategies"></nav>
     <div class="show">
       <div class="view">
-        <div class="whead"><div><button class="pick show-only" id="pick" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"></button><h2 id="w-title"></h2><p class="lead work" id="w-line"></p></div><button class="line only-full" data-act="full">One step at a time</button></div>
+        <div class="whead"><div><button class="pick show-only" id="pick" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"></button><p class="kicker" id="w-kick"></p><h2 id="w-title"></h2><p class="lead work" id="w-line"></p></div><button class="line only-full" data-act="full">One step at a time</button></div>
         <div class="steps work" id="steps" role="group" aria-label="Steps"></div>
         <div class="pic" id="stage" role="img" aria-labelledby="say-h"></div>
         <div class="board" id="board" hidden></div>
@@ -62,16 +63,16 @@
   </section>
 
   <section class="page p-more" id="page-more" inert>
-    <h2>Twelve more, <i>for narrower situations.</i></h2>
+    <p class="kicker">Twelve more</p><h2>For narrower situations.</h2>
     <p class="lead">These fit a particular asset, family or moment. Pick a card to turn it over: how it works, an example, and the questions clients ask.</p>
     <div class="cards" id="more-cards"></div>
-    <div class="law-head"><h2>What changed <i>lately</i></h2><p class="lead">Recent rulings and rules that touch the strategies on this site.</p></div>
+    <div class="law-head"><h2>What changed lately</h2><p class="lead">Recent rulings and rules that touch the strategies on this site.</p></div>
     <div class="law" id="law"></div>
     <div class="foot" data-about></div>
   </section>
 
   <section class="page p-side" id="page-side-by-side" inert>
-    <h2>What moved, <i>and what counted.</i></h2>
+    <h2>What moved, and what counted.</h2>
     <p class="lead">The gold bar is what ends up outside the taxable estate. The grey bar is how much exemption it used. The wider the gap, the more each dollar of exemption did.</p>
     <div class="chips" id="chips" role="group" aria-label="Show"></div>
     <div class="compare" id="compare"></div>
@@ -81,11 +82,11 @@
   </section>
 
   <section class="page p-states" id="page-states" inert>
-    <div class="map"><h2>Your state can tax <i>the first few million, too.</i></h2>
+    <div class="map"><p class="kicker">State estate tax</p><h2>Your state can tax the first few million, too.</h2>
       <p class="lead">Twelve states and D.C. tax estates. Five tax the people who inherit. Maryland does both. Pick a state for its numbers.</p>
       <div class="tiles" id="tiles"></div>
       <div class="legend" id="tile-key"></div></div>
-    <div class="pair"><section><h2>Where each state <i>starts</i></h2><div id="thresholds"></div></section><section><h2>Illinois, <i>by estate size</i></h2><div id="il"></div></section></div>
+    <div class="pair"><section><h2>Where each state starts</h2><div id="thresholds"></div></section><section><h2>Illinois, by estate size</h2><div id="il"></div></section></div>
     <div class="foot"><p class="src" id="states-src"></p><div data-about></div></div>
   </section>
 </main>

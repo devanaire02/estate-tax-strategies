@@ -297,6 +297,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'Escape') { if (full) toggleFull(false); else if (presenting()) present(false); }
 });
 addEventListener('hashchange', route);
+q('#home').addEventListener('click', e => { e.preventDefault(); if (presenting()) present(false); if (location.hash && location.hash !== '#') location.hash = ''; else route(); scrollTo(0, 0); });
 let wait;
 /* paper has its own width, so the picture is drawn again to fit it, and put back after */
 const paper = on => { if (tab !== 'your-estate' || !piles) return; piles.size = on ? { W: 1100, H: 320, r: 15 } : null; piles.measure(); piles.still(0); };

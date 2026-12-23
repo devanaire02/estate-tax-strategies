@@ -91,10 +91,13 @@ function openMenu(on) {
 const SHARED = [{ k: 'years', label: 'Years until the estate is taxed', min: 5, max: 40, step: 1, f: v => `${v} years`, read: readCount }, { k: 'growth', label: 'Growth a year, where not set above', min: .02, max: .1, step: .005, f: v => pct(v, 2), read: readPct }];
 const slider = (i, v, attr) => `<div class="range"><label for="r-${i.k}${attr === 'data-set' ? '-all' : ''}">${i.label}</label><input class="val" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${i.f(v)}" aria-label="${i.label}. Type a number"><input type="range" id="r-${i.k}${attr === 'data-set' ? '-all' : ''}" ${attr}="${i.k}" min="${i.min}" max="${i.max}" step="${i.step}" value="${v}" aria-valuetext="${i.f(v)}"><small class="hint" role="status"></small></div>`;
 function shown(range, i, v) { range.value = v; range.setAttribute('aria-valuetext', i.f(v)); range.previousElementSibling.value = i.f(v); }
+/* A ledger cell may wrap at its note, never inside an amount: "−$5.54 million (tax you paid for the trust)" keeps
+   "−$5.54 million" on one line, so a narrow column never clips the table. */
+const keepAmounts = x => String(x).replace(/(^|[\s(>])([−+-]?\$[\d.,]+(?:\s(?:million|billion|thousand))?)/g, '$1<span class="nw">$2</span>');
 function recompute() {
   const r = solved = solve(here); steps = r.steps; step = Math.min(step, steps.length - 1);
   const { head, body } = r.rows;
-  q('#ledger').innerHTML = `<table><thead><tr>${head.map((h, i) => `<th scope="col"${i ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${body.map(b => `<tr>${b.map((x, i) => i ? `<td class="n">${x}</td>` : `<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+  q('#ledger').innerHTML = `<table><thead><tr>${head.map((h, i) => `<th scope="col"${i ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${body.map(b => `<tr>${b.map((x, i) => i ? `<td class="n">${keepAmounts(x)}</td>` : `<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
   q('#l-title').textContent = here.id === 'grat' ? 'Year by year' : 'With it and without it';
   const c = r.c; q('#l-how').hidden = here.group === 'couple';
   q('#l-note').textContent = here.group === 'couple'

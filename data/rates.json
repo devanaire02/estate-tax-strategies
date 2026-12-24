@@ -23,8 +23,16 @@
    "mid": 4.92,
    "long": 5.36,
    "ruling": "Rev. Rul. 2026-24"
+  },
+  "2027-01": {
+   "r7520": 6.0,
+   "mid120": 5.9,
+   "short": 4.71,
+   "mid": 4.91,
+   "long": 5.36,
+   "ruling": "Rev. Rul. 2027-2"
   }
  },
  "about": "IRS section 7520 rate and applicable federal rates (annual compounding), percent, by month. Source: irs.gov.",
- "lastChecked": "2026-12-20"
+ "lastChecked": "2026-12-24"
 }

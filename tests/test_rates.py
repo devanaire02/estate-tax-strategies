@@ -28,6 +28,10 @@ class T(unittest.TestCase):
         r = rates.parse_page(PAGE)
         self.assertEqual([x['month'] for x in r], ['2026-07', '2026-12'])
         self.assertEqual(r[1], {'month': '2026-12', 'mid120': 5.91, 'r7520': 6.0, 'ruling': '2026-24'})
+    def test_ruling_typed_with_two_dashes(self):
+        for typed in ('2027--2', '2027-2', '2027 \u2013 2'):
+            r = rates.parse_page(PAGE.replace('December 2026', 'January 2027').replace('2026-24', typed))
+            self.assertEqual((r[-1]['month'], r[-1]['ruling']), ('2027-01', '2027-2'))
     def test_checks(self):
         row, rul = rates.parse_page(PAGE)[1], rates.parse_ruling(RULING)
         self.assertEqual(rates.check(row, rul, None), [])

@@ -33,7 +33,7 @@ def parse_page(text):
         if len(cells) < 4:
             continue
         m = re.match(r'(%s)\s+(20\d\d)$' % '|'.join(MONTHS), cells[0])
-        r = re.search(r'(20\d\d)-\s*(\d+)', cells[3])
+        r = re.search(r'(20\d\d)\s*[-\u2010-\u2015]+\s*(\d+)', cells[3])  # the IRS sometimes types two dashes, as in 2027--2
         try:
             mid, rate = float(cells[1].strip('% ')), float(cells[2].strip('% '))
         except ValueError:
